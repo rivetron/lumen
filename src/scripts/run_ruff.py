@@ -1,5 +1,5 @@
-import sys
 import shutil
+import sys
 from subprocess import run  # nosec B404
 
 
@@ -9,7 +9,7 @@ def main() -> None:
         print("Ruff not found in PATH")
         sys.exit(1)
     # Use 'check' subcommand explicitly
-    sys.exit(run([ruff_path, "check", "src", "tests"]).returncode)  # nosec B603
+    sys.exit(run([ruff_path, "check", "src", "tests"], check=False).returncode)  # nosec B603
 
 
 if __name__ == "__main__":
