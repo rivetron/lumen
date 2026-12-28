@@ -1,5 +1,5 @@
 def main() -> None:
-    print("Welcome to Lumen!")
+    print("Welcome to lumen!")
 
 
 if __name__ == "__main__":
