@@ -16,12 +16,12 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
 
       - name: Install Poetry
         run: pip install poetry
@@ -31,8 +31,7 @@ jobs:
 
       - name: Run Security Audit
         run: |
-          poetry run pip install safety
-          poetry run safety scan || echo "Security audit completed with warnings."
+          poetry run pip-audit
         continue-on-error: false
 
       - name: Run Lint
